@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ciu7外网_网络加速与全球访问工具_负载均衡节点解析</title>
+<meta name="description" content="ciu7外网是面向跨境办公与出海业务的网络访问工具，提供多地区智能线路、负载均衡与加密传输，支持稳定访问与节点监控，助力团队高效协作。">
+<meta name="keywords" content="ciu7外网,网络加速,全球访问,节点线路,跨境办公">
+<link rel="canonical" href="https://www.ciu7-waiwang.example/">
+<meta property="og:title" content="ciu7外网_网络加速与全球访问工具_负载均衡节点解析">
+<meta property="og:description" content="ciu7外网提供多地区智能线路、负载均衡与加密传输，支持稳定访问与节点监控。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ciu7外网",
+  "url": "https://www.ciu7-waiwang.example/",
+  "description": "ciu7外网是面向跨境办公与出海业务的网络访问工具品牌。",
+  "sameAs": ["https://www.ciu7-waiwang.example/about"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "客户服务",
+    "email": "service@ciu7-waiwang.example",
+    "availableLanguage": ["zh-CN"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ciu7外网",
+  "url": "https://www.ciu7-waiwang.example/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.ciu7-waiwang.example/?s={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#1f5f8b;
+    --brand-dark:#143f5e;
+    --brand-light:#dcebf5;
+    --accent:#e2703a;
+    --accent-soft:#fbe4d8;
+    --ink:#1c2a33;
+    --ink-soft:#4a5b66;
+    --line:#d5e0e7;
+    --bg:#f4f8fb;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(20,63,94,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.05vw,17px);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{color:var(--accent)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  p{margin:0 0 1em}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+  .skip:focus{left:8px;top:8px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,248,251,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:1rem;padding:.8rem 0}
+  .logo{
+    font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+  nav.main a{color:var(--ink-soft);font-weight:600;font-size:.95rem;padding:.3rem 0;position:relative}
+  nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}
+  nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+  .burger{
+    display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--brand-dark);
+  }
+  .cta{
+    background:var(--brand);color:#fff;border:none;border-radius:999px;
+    padding:.6rem 1.2rem;font-weight:700;cursor:pointer;font-size:.92rem;
+    box-shadow:0 6px 16px rgba(31,95,139,.28);transition:transform .2s,background .2s;
+  }
+  .cta:hover,.cta:focus-visible{background:var(--accent);transform:translateY(-2px)}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#143f5e 0%,#1f5f8b 48%,#2e7fae 100%);
+    color:#fff;padding:4.5rem 0 5rem;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-8vw;top:-10vw;width:46vw;height:46vw;
+    background:radial-gradient(circle at 30% 30%,rgba(226,112,58,.45),transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:.5px}
+  .hero h1 span{color:#ffd7c2}
+  .hero p.lead{font-size:clamp(1rem,1.35vw,1.15rem);color:#dceaf5;max-width:38em}
+  .hero .stats{display:flex;gap:2.2rem;margin-top:1.8rem;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.7rem;color:#ffd7c2;line-height:1.2}
+  .stat span{font-size:.85rem;color:#c7dcea}
+  .hero-actions{display:flex;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+  .ghost{
+    background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;
+    border-radius:999px;padding:.6rem 1.3rem;font-weight:700;cursor:pointer;transition:background .2s;
+  }
+  .ghost:hover,.ghost:focus-visible{background:rgba(255,255,255,.16)}
+  .hero-art{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+    border-radius:22px;padding:1.2rem;backdrop-filter:blur(6px);
+  }
+
+  /* sections */
+  section{padding:4rem 0}
+  section.alt{background:#fff;border-block:1px solid var(--line)}
+  .sec-head{max-width:52rem;margin-bottom:2.2rem}
+  .kicker{
+    display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:2px;
+    color:var(--brand);background:var(--brand-light);padding:.3rem .8rem;border-radius:999px;margin-bottom:.9rem;
+  }
+  h2{font-size:clamp(1.5rem,2.6vw,2.05rem);color:var(--brand-dark)}
+  h3{font-size:1.12rem;color:var(--brand-dark)}
+  .muted{color:var(--ink-soft)}
+
+  .grid{display:grid;gap:1.6rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,63,94,.16);border-color:#b8d2e4}
+  .card .icon{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-light);color:var(--brand);font-weight:800;font-size:1.1rem;margin-bottom:.9rem;
+  }
+  .card p:last-child{margin-bottom:0}
+
+  /* filter */
+  .filter-bar{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.8rem}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.45rem 1rem;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink-soft);
+    transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand)}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .node-meta{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-top:.8rem}
+  .tag{background:var(--accent-soft);color:#a4471b;padding:.15rem .6rem;border-radius:999px;font-weight:700}
+  .node-card.hide{display:none}
+  .bar-track{height:6px;background:var(--brand-light);border-radius:999px;overflow:hidden;margin-top:.8rem}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:999px}
+
+  /* timeline */
+  .timeline{list-style:none;padding:0;margin:0;display:grid;gap:1.4rem}
+  .timeline li{
+    background:var(--card);border-left:4px solid var(--brand);border-radius:0 var(--radius) var(--radius) 0;
+    padding:1.1rem 1.4rem;box-shadow:var(--shadow);
+  }
+  .timeline time{font-size:.82rem;font-weight:800;color:var(--accent)}
+
+  /* faq */
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1rem 1.2rem;margin-bottom:.9rem;
+  }
+  details summary{cursor:pointer;font-weight:700;color:var(--brand-dark);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.2rem;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{margin:.9rem 0 0;color:var(--ink-soft)}
+
+  /* interaction panel */
+  .search-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .search-row input{
+    flex:1 1 220px;padding:.65rem 1rem;border-radius:10px;border:1px solid var(--line);
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .search-row input::placeholder{color:#8fa3b0}
+  .tool-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+  .btn-line{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:.5rem 1.1rem;font-weight:700;font-size:.9rem;color:var(--brand-dark);cursor:pointer;transition:all .2s;
+  }
+  .btn-line:hover,.btn-line:focus-visible{border-color:var(--brand);background:var(--brand-light)}
+  .btn-line.liked{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-line.saved{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  /* comment */
+  .comment-box{margin-top:1.4rem}
+  .comment{
+    display:flex;gap:.9rem;padding:1rem;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;margin-bottom:.8rem;
+  }
+  .avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800}
+  .comment p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.93rem}
+
+  /* newsletter */
+  .band{
+    background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;border-radius:22px;
+    padding:2.6rem 2.2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  }
+  .band p{color:#d6e7f3;margin-bottom:0}
+  .band form{display:flex;gap:.7rem;flex-wrap:wrap}
+  .band input{flex:1 1 180px;padding:.7rem 1rem;border-radius:10px;border:none;font-size:.95rem}
+
+  /* footer */
+  footer.site{background:#0f2f47;color:#c3d7e6;padding:3.2rem 0 1.6rem;margin-top:0}
+  footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+  footer.site a{color:#c3d7e6}
+  footer.site a:hover{color:#ffd7c2}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  .foot-list{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.92rem}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;
+  }
+
+  /* misc */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+    background:var(--brand-dark);color:#fff;padding:.75rem 1.3rem;border-radius:999px;
+    font-size:.9rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:all .3s;z-index:80;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .totop{
+    position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 8px 22px rgba(20,63,94,.35);opacity:0;pointer-events:none;transition:all .3s;z-index:70;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--accent)}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .g3{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:repeat(2,1fr)}
+    .band{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .burger{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      padding:1rem 0;display:none;box-shadow:var(--shadow);
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.2rem;padding:0 5vw}
+    nav.main a{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}
+    .header-cta{display:none}
+    section{padding:2.8rem 0}
+    .g3,.g2{grid-template-columns:1fr}
+    .hero{padding:3rem 0 3.4rem}
+    .hero .stats{gap:1.4rem}
+    .foot-grid{grid-template-columns:1fr}
+    .band{padding:1.8rem 1.3rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="ciu7外网 首页"><span class="dot" aria-hidden="true"></span>ciu7外网</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navMain" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="main" id="navMain" aria-label="主导航">
+      <ul>
+        <li><a href="#what">什么是ciu7外网</a></li>
+        <li><a href="#nodes">节点线路</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#talk">用户反馈</a></li>
+      </ul>
+    </nav>
+    <button class="cta header-cta" id="topCta">预约线路诊断</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>ciu7外网：让跨境访问像<span>本地连接</span>一样稳定</h1>
+        <p class="lead">ciu7外网是一款面向跨境电商、海外研发团队与远程协作人群的网络访问工具。它把多地区出口节点、智能负载均衡与端到端加密整合在一套轻量客户端中，帮助团队在复杂网络环境下保持稳定、可观测、可回溯的访问体验。无论是日常办公协作、海外站点巡检，还是数据同步备份，ciu7外网都提供清晰可控的线路选择与实时状态反馈。</p>
+        <div class="stats">
+          <div class="stat"><b>28</b><span>覆盖地区与出口节点</span></div>
+          <div class="stat"><b>99.95%</b><span>节点月度可用率参考</span></div>
+          <div class="stat"><b>&lt;80ms</b><span>广州至新加坡典型延迟</span></div>
+        </div>
+        <div class="hero-actions">
+          <button class="cta" id="heroCta">获取免费试用</button>
+          <button class="ghost" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=70" alt="ciu7外网展示全球节点连接与跨境数据传输的可视化网络示意图" width="900" height="560" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">品牌介绍</span>
+        <h2>什么是 ciu7外网</h2>
+        <p class="muted">ciu7外网并不是单一的一条“加速线路”，而是一整套围绕跨境网络访问构建的服务体系。它由客户端、调度中心、出口节点与监控面板四部分组成。客户端负责本地流量识别与加密，调度中心根据实时延迟、丢包与带宽占用情况分配最优节点，出口节点完成跨境转发，监控面板则把线路质量以可读的曲线呈现出来。这样的结构让团队不再依赖“凭感觉换线路”，而是用数据判断哪条路径更合适。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>智能线路调度</h3>
+          <p>ciu7外网持续对每条出口线路进行延迟与丢包探测，当主线路出现抖动时，调度中心会在数秒内将流量切换至备用路径。对于跨国视频会议、实时协同编辑等对时延敏感的任务，这种自动切换可以明显减少卡顿与掉线。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>负载均衡与分流</h3>
+          <p>当单个节点承载过多连接时，ciu7外网会按连接数与带宽权重进行负载均衡，把新增请求分散到空闲节点。企业版还支持按域名与端口设置分流策略，让内部系统走专线、公开站点走普通出口，兼顾效率与成本。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>加密传输与审计</h3>
+          <p>所有访问流量在离开本地设备前即完成加密，密钥定期轮换。管理后台提供连接日志与异常告警，便于排查账号异常登录与流量突增。团队可以按成员分配权限，控制谁有权修改节点策略、谁只能查看报表。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="nodes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">节点线路</span>
+        <h2>ciu7外网节点线路一览</h2>
+        <p class="muted">下面的线路卡片展示当前开放的主要出口区域。你可以按区域筛选，快速查看各节点的典型延迟与负载水位。数据为阶段性参考，实际表现会随所在城市、运营商与时段波动。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按区域筛选节点">
+        <button class="chip active" data-filter="all">全部线路</button>
+        <button class="chip" data-filter="asia">亚太</button>
+        <button class="chip" data-filter="europe">欧洲</button>
+        <button class="chip" data-filter="america">美洲</button>
+        <button class="chip" data-filter="other">其他区域</button>
+      </div>
+
+      <div class="grid g3" id="nodeList">
+        <article class="card node-card" data-region="asia">
+          <span class="tag">亚太</span>
+          <h3>新加坡 · 成熟主干出口</h3>
+          <p>适合面向东南亚市场的电商运营与内容分发，线路绕行少，晚高峰表现相对稳定。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+          <div class="node-meta"><span>典型延迟 76ms</span><span>负载水位 中低</span></div>
+        </article>
+        <article class="card node-card" data-region="asia">
+          <span class="tag">亚太</span>
+          <h3>东京 · 低延迟优选</h3>
+          <p>面向日本与合作站点的访问场景，适合需要频繁交互的协同编辑与远程桌面任务。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+          <div class="node-meta"><span>典型延迟 92ms</span><span>负载水位 中</span></div>
+        </article>
+        <article class="card node-card" data-region="asia">
+          <span class="tag">亚太</span>
+          <h3>香港 · 中转枢纽</h3>
+          <p>作为区域内中转枢纽，拥有较丰富的运营商互联，适合大文件上传与备份同步。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+          <div class="node-meta"><span>典型延迟 42ms</span><span>负载水位 中高</span></div>
+        </article>
+        <article class="card node-card" data-region="europe">
+          <span class="tag">欧洲</span>
+          <h3>法兰克福 · 欧洲核心</h3>
+          <p>覆盖中欧与北欧站点，适合面向欧洲客户的售前演示与在线客服响应。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+          <div class="node-meta"><span>典型延迟 168ms</span><span>负载水位 中</span></div>
+        </article>
+        <article class="card node-card" data-region="europe">
+          <span class="tag">欧洲</span>
+          <h3>伦敦 · 金融时段友好</h3>
+          <p>在伦敦交易时段内优先保障交互类流量，适合需要对时、行情与资讯页面同时打开的团队。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+          <div class="node-meta"><span>典型延迟 182ms</span><span>负载水位 低</span></div>
+        </article>
+        <article class="card node-card" data-region="america">
+          <span class="tag">美洲</span>
+          <h3>洛杉矶 · 流行线路</h3>
+          <p>西海岸出口带宽充足，适合视频素材回传与跨时区研发协作，夜间高峰可自动切备用。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+          <div class="node-meta"><span>典型延迟 148ms</span><span>负载水位 中</span></div>
+        </article>
+        <article class="card node-card" data-region="america">
+          <span class="tag">美洲</span>
+          <h3>圣何塞 · 性价比之选</h3>
+          <p>入门套餐常用出口，适合日常网页访问与轻量数据同步，成本友好。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+          <div class="node-meta"><span>典型延迟 156ms</span><span>负载水位 低</span></div>
+        </article>
+        <article class="card node-card" data-region="other">
+          <span class="tag">其他</span>
+          <h3>悉尼 · 南半球补充</h3>
+          <p>面向澳洲本地服务与合作伙伴，节点数量较少但可用性高，适合特定业务需求。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+          <div class="node-meta"><span>典型延迟 210ms</span><span>负载水位 低</span></div>
+        </article>
+        <article class="card node-card" data-region="other">
+          <span class="tag">其他</span>
+          <h3>迪拜 · 中东通道</h3>
+          <p>服务中东区域客户对接与本地化测试，适合需要稳定接入固定区域的团队。</p>
+          <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
+          <div class="node-meta"><span>典型延迟 195ms</span><span>负载水位 低</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">应用场景</span>
+        <h2>谁在使用 ciu7外网</h2>
+        <p class="muted">不同团队对网络访问的要求差别很大：市场团队在意页面打开速度与素材上传，研发团队在意长连接的稳定性，管理层在意权限与日志。ciu7外网依据这些差异提供可配置的策略组合，而不是让所有人共用同一套参数。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>跨境电商运营</h3>
+          <p>运营人员需要同时登录多个站点后台完成上架、广告投放与订单处理。ciu7外网通过线路固定与短时延出口，减少后台页面反复加载与验证失败的情况；同时支持按店铺分配节点，避免多账号操作互相干扰。对于大促期间的集中上架任务，可以预先设置备用线路，主线路拥堵时自动切换，保证任务不中断。</p>
+        </article>
+        <article class="card">
+          <h3>海外研发与远程协作</h3>
+          <p>代码托管、依赖下载与持续集成是研发团队的高频操作。ciu7外网提供稳定性优先的出口模式，减少长连接断流造成的构建失败；对于跨时区协作，调度中心会根据双方活跃时段调整线路权重。团队管理员可以在后台看到各成员的连接质量摘要，提前发现某个办公地点的线路问题。</p>
+        </article>
+        <article class="card">
+          <h3>出海内容与媒体团队</h3>
+          <p>视频素材往往体积大、上传耗时长。ciu7外网为上传类流量提供带宽优先策略，并尽量避开高丢包路径，让素材回传时间更可预期。团队可以按项目创建独立的配置档案，剪辑师、运营与外包人员各自使用不同策略，互不影响。</p>
+        </article>
+        <article class="card">
+          <h3>海外市场调研与站点巡检</h3>
+          <p>市场人员需要从目标地区视角查看页面呈现、加载速度与活动落地情况。ciu7外网的节点切换功能可以快速比对不同区域的真实表现，配合监控面板中的延迟曲线，形成一份可复用的巡检记录。这些记录在页面改版与合规检查中都能作为决策依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">动态资讯</span>
+        <h2>ciu7外网近期更新与观察</h2>
+        <p class="muted">这里汇总与 ciu7外网 相关的功能迭代、线路调整与使用经验，帮助你了解版本变化对日常工作的实际影响。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-03">2026年12月3日</time>
+          <h3>调度算法升级：延迟波动更早识别</h3>
+          <p>本次更新调整了探测频率与权重计算方式，在早晚高峰到来前更早发现线路抖动，提前完成切换准备。用户侧无需额外操作，客户端会在联网时自动加载新策略。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-21">2026年11月21日</time>
+          <h3>新增按域名分流的企业级配置</h3>
+          <p>企业版管理后台开放了域名与端口级别的分流规则，管理员可以把内部系统与公开站点分配到不同出口，减少彼此争抢带宽。规则支持批量导入，便于快速上线。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-09">2026年11月9日</time>
+          <h3>监控面板加入连接质量摘要</h3>
+          <p>面板新增近七日连接质量摘要卡片，用延迟中位数、丢包率与断连次数三项指标呈现线路表现，方便非技术成员快速理解当前线路是否适合继续使用。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-28">2026年10月28日</time>
+          <h3>移动端客户端优化后台保持策略</h3>
+          <p>针对移动办公场景，客户端调整了后台驻留与唤醒逻辑，减少切换网络后的重连等待时间。同时加入流量提示，方便用户在蜂窝网络下控制使用。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问答</span>
+        <h2>关于 ciu7外网 的常见问题</h2>
+        <p class="muted">以下问题来自团队客户与支持邮箱的高频反馈，点击标题即可展开查看。</p>
+      </div>
+      <details open>
+        <summary>ciu7外网和普通加速工具有什么区别？</summary>
+        <p>普通加速工具通常只提供固定线路，线路质量变化时需要用户自行切换。ciu7外网把探测、调度与切换做成自动化流程，并通过监控面板把线路表现可视化，更强调稳定与可观测性，适合需要长期稳定访问的团队场景。</p>
+      </details>
+      <details>
+        <summary>是否支持多台设备同时使用？</summary>
+        <p>个人套餐支持常见桌面与移动系统，可在同一账号下管理多台设备；企业套餐按成员坐席分配，管理员可随时调整权限、查看连接日志并回收离职成员的访问资格。具体可用设备数量以套餐说明为准。</p>
+      </details>
+      <details>
+        <summary>线路延迟是否一定越低越好？</summary>
+        <p>延迟是重要指标但不是唯一指标。对于实时交互类任务，低延迟确实关键；而对于大文件上传与备份，带宽与丢包率的影响往往更大。ciu7外网用延迟、丢包与带宽三项共同评估线路，并结合任务类型推荐出口，而不是单纯比拼数字。</p>
+      </details>
+      <details>
+        <summary>如果某条线路突然不可用怎么办？</summary>
+        <p>客户端会在后台持续探测当前线路。一旦连续探测失败，会先尝试同区域备用节点，再按策略切换到其他区域，并在界面提示切换原因。管理员也可以在后台预先配置优先级列表，明确哪些节点可以互相替代。</p>
+      </details>
+      <details>
+        <summary>能否按项目分开管理配置？</summary>
+        <p>可以。团队可以为不同项目创建独立配置档案，分别设置出口区域、分流规则与通知方式。这样市场、研发与内容团队可以各用一套参数，互不干扰，排查问题时也更容易定位影响范围。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="alt" id="talk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">用户反馈</span>
+        <h2>一线用户怎么说</h2>
+        <p class="muted">下面摘录了部分团队在使用 ciu7外网 过程中的真实感受与讨论。欢迎在评论区补充你的使用经验。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>“换线路这件事终于不用人盯了”</h3>
+          <p>我们团队每天早晚各有一波集中操作，以前需要值班同学手动切换，现在基本由调度自动完成。监控面板里的质量摘要很直观，新人也能看懂当前线路是否健康。</p>
+          <div class="node-meta"><span>跨境电商运营负责人</span><span>深圳</span></div>
+        </article>
+        <article class="card">
+          <h3>“构建失败少了很多”</h3>
+          <p>依赖下载和代码托管的长连接是构建失败的常见原因。开启稳定性优先模式后，跨时区协作时的断流次数明显下降，日志也更容易回查。</p>
+          <div class="node-meta"><span>研发团队管理员</span><span>杭州</span></div>
+        </article>
+        <article class="card">
+          <h3>“素材回传时间变得可预期”</h3>
+          <p>上传大文件时最怕中途掉线重来。带宽优先策略让回传时间更稳定，项目组可以据此安排剪辑与校对节奏，减少了等待焦虑。</p>
+          <div class="node-meta"><span>内容制作团队</span><span>成都</span></div>
+        </article>
+        <article class="card">
+          <h3>“现场演示不再提心吊胆”</h3>
+          <p>海外客户的售前演示对稳定性要求很高。提前选好出口并设置备用路径后，演示过程顺畅很多，客户对技术准备的专业度也有正向印象。</p>
+          <div class="node-meta"><span>海外销售团队</span><span>上海</span></div>
+        </article>
+      </div>
+
+      <div class="tool-row" style="margin-top:2rem">
+        <button class="btn-line" id="likeBtn" aria-pressed="false">👍 有用 <span id="likeNum">128</span></button>
+        <button class="btn-line" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="btn-line" id="shareBtn">分享提示</button>
+        <button class="btn-line" id="commentToggle" aria-expanded="false">展开讨论</button>
+      </div>
+
+      <div class="comment-box" id="commentBox" hidden>
+        <div class="search-row">
+          <input type="search" id="kwInput" placeholder="输入关键词筛选下方讨论，如：带宽、延迟、演示" aria-label="筛选讨论内容">
+          <button class="btn-line" id="kwClear">清空</button>
+        </div>
+        <div class="comment" data-text="早晚高峰自动切换很省心，带宽优先对上传帮助很大">
+          <span class="avatar" aria-hidden="true">林</span>
+          <div><strong>林工</strong><p>早晚高峰自动切换很省心，带宽优先对上传帮助很大。之前一直手动换线路，现在基本交给调度。</p></div>
+        </div>
+        <div class="comment" data-text="延迟数据直观，演示前看曲线心里有底">
+          <span class="avatar" aria-hidden="true">周</span>
+          <div><strong>周经理</strong><p>延迟数据直观，演示前看曲线心里有底。备用路径提前配好，现场就不慌了。</p></div>
+        </div>
+        <div class="comment" data-text="希望增加更多区域的节点，尤其是南美">
+          <span class="avatar" aria-hidden="true">陈</span>
+          <div><strong>陈同学</strong><p>希望增加更多区域的节点，尤其是南美。目前可用线路够用，但扩展后会覆盖更多合作伙伴。</p></div>
+        </div>
+        <div class="comment" data-text="分流规则对带宽控制帮助明显，内部系统不再和公开站点抢带宽">
+          <span class="avatar" aria-hidden="true">吴</span>
+          <div><strong>吴主管</strong><p>分流规则对带宽控制帮助明显，内部系统不再和公开站点抢带宽，团队整体体验更稳定。</p></div>
+        </div>
+        <p class="muted" id="filterTip" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 style="color:#fff;margin-bottom:.6em">先做一次免费的线路诊断</h2>
+          <p>留下常用办公地点与主要访问方向，我们会结合你的场景，给出适合的节点区域与分流建议。诊断结果可在邮箱中查看，无需安装客户端。</p>
+        </div>
+        <form id="subForm" novalidate>
+          <input type="email" id="mailInput" placeholder="工作邮箱" aria-label="工作邮箱" required>
+          <button class="cta" type="submit" style="background:var(--accent)">提交申请</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>ciu7外网</h3>
+        <p>面向跨境办公与出海业务的网络访问服务。我们关注线路稳定性、可观测性与团队协作效率，希望用清晰的数据帮每个团队做更稳的决定。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="foot-list">
+          <li><a href="#what">品牌介绍</a></li>
+          <li><a href="#nodes">节点线路</a></li>
+          <li><a href="#scenes">应用场景</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持服务</h3>
+        <ul class="foot-list">
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#talk">用户反馈</a></li>
+          <li><a href="#join">线路诊断</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul class="foot-list">
+          <li>邮箱：service@ciu7-waiwang.example</li>
+          <li>工作时间：周一至周六 9:00–18:00</li>
+          <li>服务说明：按实际使用场景提供线路建议</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ciu7外网 保留所有权利</span>
+      <span>本页内容用于说明 ciu7外网 的线路能力与使用场景</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('navMain');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 节点筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.node-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-region') === f);
+        card.classList.toggle('hide', !match);
+        if(match) shown++;
+      });
+      toast('已筛选出 ' + shown + ' 条线路');
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeNum.textContent = liked ? (parseInt(likeNum.textContent,10)+1) : (parseInt(likeNum.textContent,10)-1);
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏本页' : '☆ 收藏本页';
+    toast(saved ? '已加入收藏列表' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('页面链接已复制'); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:'ciu7外网', text:'ciu7外网：稳定的跨境网络访问体验', url:location.href}).catch(function(){});
+    }
+    toast('可分享至团队群：标题 + 本页链接');
+  });
+
+  /* 讨论展开 */
+  var cToggle = document.getElementById('commentToggle');
+  var cBox = document.getElementById('commentBox');
+  cToggle.addEventListener('click', function(){
+    var open = cBox.hasAttribute('hidden');
+    if(open){ cBox.removeAttribute('hidden'); }else{ cBox.setAttribute('hidden',''); }
+    cToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    cToggle.textContent = open ? '收起讨论' : '展开讨论';
+  });
+
+  /* 讨论关键词筛选 */
+  var kwInput = document.getElementById('kwInput');
+  var filterTip = document.getElementById('filterTip');
+  var comments = document.querySelectorAll('.comment');
+  function filterComments(){
+    var q = kwInput.value.trim().toLowerCase();
+    var count = 0;
+    comments.forEach(function(c){
+      var t = (c.getAttribute('data-text') + ' ' + c.textContent).toLowerCase();
+      var ok = !q || t.indexOf(q) !== -1;
+      c.style.display = ok ? '' : 'none';
+      if(ok) count++;
+    });
+    filterTip.textContent = q ? ('关键词“' + kwInput.value.trim() + '”命中 ' + count + ' 条讨论') : ('共 ' + comments.length + ' 条讨论');
+  }
+  kwInput.addEventListener('input', filterComments);
+  document.getElementById('kwClear').addEventListener('click', function(){
+    kwInput.value = ''; filterComments(); kwInput.focus();
+  });
+  filterComments();
+
+  /* 预约 / 试用 / 诊断入口 */
+  function goJoin(msg){
+    document.getElementById('join').scrollIntoView({behavior:'smooth'});
+    document.getElementById('mailInput').focus({preventScroll:true});
+    toast(msg);
+  }
+  document.getElementById('topCta').addEventListener('click', function(){ goJoin('请填写工作邮箱，我们会安排线路诊断'); });
+  document.getElementById('heroCta').addEventListener('click', function(){ goJoin('请填写邮箱获取免费试用指引'); });
+
+  /* 表单提交反馈 */
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('mailInput').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){ toast('请填写有效的工作邮箱地址'); document.getElementById('mailInput').focus(); return; }
+    toast('提交成功，诊断结果将发送至 ' + v);
+    this.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
